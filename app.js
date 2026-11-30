@@ -27,7 +27,7 @@ function ellenorzes(event) {
     }
     else{
         jatekosNev = nev;
-
+        
         document.getElementById("regisztracio").style.display = "none";
         document.getElementById("container").style.display = "block";
 
