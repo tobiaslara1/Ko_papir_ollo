@@ -1,56 +1,167 @@
-#container, fieldset{
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f7f0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #245c35;
+}
+
+#container,
+fieldset {
     margin: auto;
     text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    width: 50%;
-
-    border-radius: 3%;
-    color: rgb(19, 151, 19);
-    box-shadow: 5px 5px 10px 10px rgba(139, 255, 139, 0.5);
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+    border: 1px solid #d5e8d8;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 5px 20px rgba(40, 100, 50, 0.12);
 }
 
-fieldset{
-    font-size: 150% ;
-    height: 500px;
-}
-input{
-    font-size: 100%;
-}
-button{
-    font-size: 140%;
+h1 {
+    color: #198c3b;
+    font-size: 32px;
+    margin-bottom: 15px;
 }
 
-img{
+h2 {
+    color: #277c3d;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 85%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #b9d8bf;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #279b49;
+    box-shadow: 0 0 5px rgba(39, 155, 73, 0.3);
+}
+
+button {
+    background-color: #299b4b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    margin: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #207d3b;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#valasztasok {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+img {
     width: 22%;
+    max-width: 110px;
+    height: auto;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 5px;
+    transition: 0.2s;
 }
 
-#eredmeny{
-    font-size: 160%;
+#valasztasok img:hover {
+    transform: scale(1.08);
 }
 
-#gep_pontok{
-    text-shadow: 1px 1px red;
+#eredmeny {
+    font-size: 22px;
+    font-weight: bold;
+    color: #198c3b;
+    margin-top: 25px;
+}
+
+#te_pontod,
+#gep_pontok {
+    font-size: 22px;
+    font-weight: bold;
+    color: #d33b3b;
+}
+
+#jatekosPont,
+#nyeresek {
+    font-weight: bold;
+    color: #277c3d;
+}
+
+#hibauzenet,
+#belepesHiba {
     color: red;
+    font-size: 16px;
 }
 
-#te_pontod{
-    text-shadow: 1px 1px red;
-    color: red;
-}
-
-p{
-    font-size: 140%;
-}
-
-@media (max-width:800px) {
-    
-    #container, fieldset{
-        padding: 0%;
-        width: 90%;
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
     }
 
-    #eredmeny{
-    font-size: 120%;
+    #container,
+    fieldset {
+        width: 100%;
+        padding: 20px 12px;
     }
 
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input {
+        width: 95%;
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+    #valasztasok {
+        gap: 8px;
+    }
+
+    img {
+        width: 28%;
+    }
+
+    #eredmeny {
+        font-size: 19px;
+    }
+
+    p {
+        font-size: 16px;
+    }
 }

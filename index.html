@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kő - Papír - Olló</title>
     <link rel="stylesheet" href="style.css">
-
-    
 </head>
 <body>
-    <fieldset id="regisztracio">
-            <form  onsubmit="ellenorzes(event)">
-                <label for="fnev">Felhasznalonev:</label><br>
-                <input type="text" id="fnev" name="fnev"><br>
-                <label for="email">Email:</label><br>
-                <input type="text" id="email" name="email"><br><br>
-                <button>Indítás</button>
-            </form> 
-            <p id="hibauzenet"></p>
+     <fieldset id="belepes">
+        <h2 id="cim">Bejelentkezés</h2>
+
+        <form onsubmit="ellenorzes(event)">
+            <label for="fnev">Felhasználónév:</label><br>
+            <input type="text" id="fnev"><br>
+            <label for="email">Email:</label><br>
+            <input type="text" id="email"><br><br>
+            <button type="submit" id="kuldes">Belépés</button>
+        </form>
+        <p id="hibauzenet"></p>
+        <button type="button" id="valtas" onclick="regisztracio()">
+            Regisztráció
+        </button>
     </fieldset>
 
     <div id="container" style="display: none;">
@@ -32,14 +35,15 @@
         <div>
             <img id="gep_valasztas" src="img/ko.png" alt="">
         </div>
-        <p id="eredmeny">Eredmeny: Te nyertél!</p>
+        <p id="eredmeny"></p>
+        <p id="nyeresek"></p>
         <p id="jatekosPont" ></p>
         <p id="te_pontod"></p>
         <p> Gép pontjai</p>
         <p id="gep_pontok"></p>
 
-         <button onclick="ujJatek()">Új játék</button>
-
+        <button onclick="ujJatek()">Új játék</button>
+        <button onclick="visszaBelepes()">Vissza a menübe</button>
     </div>
 </body>
 <script src="app.js"></script>
