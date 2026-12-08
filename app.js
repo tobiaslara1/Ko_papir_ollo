@@ -12,19 +12,6 @@ let felhasznalok = [
     }
 ]
 
-function ellenorzesek(nev, email) {
-    if (nev === "" || email === "") {
-        throw new Error("Minden mezőt kötelező kitölteni!")
-    }
-    else if (!/^[a-zA-Z]+$/.test(nev)) {
-        throw new Error("A felhasználónév csak betűket tartalmazhat!")
-    }
-    const emailMinta = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailMinta.test(email)) {
-        throw new Error("Hibás email címet adtál meg!")
-    }
-}
-
 function regisztracio() {
     regisztraciosMod = !regisztraciosMod
 
@@ -55,7 +42,20 @@ function ellenorzes(event) {
     hiba.innerHTML = ""
     hiba.style.color = "red"
     try {
-        ellenorzesek(nev, email)
+        if (nev === "" || email === "") {
+            throw new Error("Minden mezőt kötelező kitölteni!")
+        }
+        else if(nev.length < 8 || nev.length > 20)
+        {
+            throw new Error("A felhasználónévnek 8-20 karakterből kell állnia !")
+        }
+        else if (!/^[a-zA-Z]+$/.test(nev)) {
+            throw new Error("A felhasználónév csak betűket tartalmazhat!")
+        }
+        const emailMinta = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        if (!emailMinta.test(email)) {
+            throw new Error("Hibás email címet adtál meg!")
+        }
 
         if (regisztraciosMod) {
             if (felhasznalok.some(f => f.nev.toLowerCase() === nev.toLowerCase()
