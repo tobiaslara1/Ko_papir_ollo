@@ -20,7 +20,6 @@ function regisztracio() {
     document.getElementById("hibauzenet").innerHTML = ""
 
     if (regisztraciosMod) {
-
         document.getElementById("cim").innerHTML = "Regisztráció"
         document.getElementById("kuldes").innerHTML = "Regisztráció"
         document.getElementById("valtas").innerHTML = "Vissza a belépéshez"
@@ -95,11 +94,8 @@ function jatekInditasa() {
     document.getElementById("belepes").style.display = "none"
     document.getElementById("container").style.display = "block"
 
-    document.getElementById("jatekosPont").innerHTML =
-        jatekosNev + " pontjai"
-
-    document.getElementById("nyeresek").innerHTML =
-        "Eddigi győzelmek: " + aktualisFelhasznalo.nyeresSzam
+    document.getElementById("jatekosPont").innerHTML = jatekosNev + " pontjai"
+    document.getElementById("nyeresek").innerHTML = "Eddigi győzelmek: " + aktualisFelhasznalo.nyeresSzam
 
     ujJatek()
 }
@@ -112,7 +108,6 @@ function jatszas(elem) {
     document.getElementById("ko").style.border = "0"
     document.getElementById("papir").style.border = "0"
     document.getElementById("ollo").style.border = "0"
-
     document.getElementById(elem).style.border = "2px solid red"
 
     let rnd = Math.floor(Math.random() * 3)
@@ -130,7 +125,7 @@ function jatszas(elem) {
     ) {
         eredmeny = "A gép nyert!"
         gepP++
-
+    
         document.getElementById("gep_pontok").innerHTML = gepP
     }
     else if (elem == gepValasztas) {
@@ -144,20 +139,15 @@ function jatszas(elem) {
     }
     document.getElementById("eredmeny").innerHTML ="Eredmény: " + eredmeny
     if (jatekosP == 10) {
-        document.getElementById("eredmeny").innerHTML =
-            "Gratulálok " + jatekosNev + "! Megnyerted a játékot!"
+        document.getElementById("eredmeny").innerHTML = "Gratulálok " + jatekosNev + "! Megnyerted a játékot!"
+        document.getElementById("nyeresek").innerHTML = "Eddigi győzelmek: " + aktualisFelhasznalo.nyeresSzam
 
         document.getElementById("valasztasok").style.pointerEvents = "none"
 
         aktualisFelhasznalo.nyeresSzam++
-
-        document.getElementById("nyeresek").innerHTML =
-            "Eddigi győzelmek: " + aktualisFelhasznalo.nyeresSzam
     }
     else if (gepP == 10) {
-
-        document.getElementById("eredmeny").innerHTML =
-            "A gép nyerte az egész játékot! Vesztettél!"
+        document.getElementById("eredmeny").innerHTML = "A gép nyerte az egész játékot! Vesztettél!"
 
         document.getElementById("valasztasok").style.pointerEvents = "none"
     }
